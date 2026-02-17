@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Resume</title>
+
+    <style>
+        body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* Main Resume Card */
+.resume-container {
+    width: 950px;
+    margin: 40px auto;
+    background: white;
+    display: flex;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* LEFT SIDE */
+.left {
+    width: 30%;
+    background: linear-gradient(180deg, #1f1c2c, #928dab);
+    color: white;
+    padding: 30px;
+}
+
+.left h3 {
+    border-bottom: 2px solid rgba(255,255,255,0.4);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.left p, .left li {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* RIGHT SIDE */
+.right {
+    width: 70%;
+    padding: 35px;
+    background: #ffffff;
+}
+
+.right h1 {
+    margin-bottom: 5px;
+    font-size: 32px;
+    color: #333;
+}
+
+.right p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.section {
+    margin-top: 30px;
+}
+
+.section h3 {
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 6px;
+    color: #667eea;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Lists */
+ul {
+    padding-left: 20px;
+}
+
+/* Inputs */
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 8px rgba(102,126,234,0.4);
+}
+
+/* Edit Button */
+.edit-btn {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.edit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+}
+
+/* Save Button */
+button {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Smooth animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+    </style>
+</head>
+<body>
+
+<!-- Edit Button (Only in View Mode) -->
+<div th:if="${editMode == false}">
+    <a th:href="@{/edit-resume}" class="edit-btn">Edit Resume</a>
+</div>
+
+<!-- Form only works in Edit Mode -->
+<form th:if="${editMode == true}"
+      th:action="@{/update-full-resume}"
+      method="post">
+
+<div class="resume-container">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+
+        <h3>CONTACT</h3>
+
+        <!-- VIEW MODE -->
+        <div th:if="${editMode == false}">
+            <p><b>Name:</b> <span th:text="${user.name}"></span></p>
+            <p><b>Email:</b> <span th:text="${user.email}"></span></p>
+            <p><b>Phone:</b> <span th:text="${profile.phone}"></span></p>
+            <p><b>Address:</b> <span th:text="${profile.address}"></span></p>
+        </div>
+
+        <!-- EDIT MODE -->
+        <div th:if="${editMode == true}">
+            <label>Name</label>
+            <input type="text" name="name" th:value="${user.name}" />
+
+            <label>Email</label>
+            <input type="text" name="email" th:value="${user.email}" />
+
+            <label>Phone</label>
+            <input type="text" name="phone" th:value="${profile.phone}" />
+
+            <label>Address</label>
+            <input type="text" name="address" th:value="${profile.address}" />
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="section">
+            <h3>EDUCATION</h3>
+
+            <div th:if="${editMode == false}">
+                <ul>
+                    <li th:each="edu : ${educationList}">
+                        <b th:text="${edu.degree}"></b><br>
+                        <span th:text="${edu.college}"></span><br>
+                        <span th:text="${edu.year}"></span>
+                    </li>
+                </ul>
+            </div>
+
+            <div th:if="${editMode == true}">
+                <div th:each="edu, stat : ${educationList}">
+                    <input type="hidden"name="educationList[__${stat.index}__].id" th:value="${edu.id}" />
+                    <input type="text" name="educationList[__${stat.index}__].degree" th:value="${edu.degree}" />
+                    <input type="text" name="educationList[__${stat.index}__].college" th:value="${edu.college}" />
+                    <input type="text" name="educationList[__${stat.index}__].year" th:value="${edu.year}" />
+            </div>
+            </div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="section">
+            <h3>SKILLS</h3>
+
+            <div th:if="${editMode == false}">
+                <ul>
+                    <li th:each="skill : ${skillList}"
+                        th:text="${skill.name}">
+                    </li>
+                </ul>
+            </div>
+
+            <div th:if="${editMode == true}">
+                <div th:each="skill, stat : ${skillList}">
+                    <input type="hidden" name="skillList[__${stat.index}__].id"th:value="${skill.id}" />
+                    <input type="text" name="skillList[__${stat.index}__].name"th:value="${skill.name}" />
+                </div> 
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+
+        <h1 th:text="${user.name}"></h1>
+        <p>Software Developer</p>
+
+        <!-- ABOUT -->
+        <div class="section">
+            <h3>ABOUT ME</h3>
+
+            <div th:if="${editMode == false}">
+                <p th:text="${profile.summary}"></p>
+            </div>
+
+            <div th:if="${editMode == true}">
+                <textarea name="summary"
+                          rows="5"
+                          th:text="${profile.summary}">
+                </textarea>
+            </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="section">
+            <h3>PROJECTS</h3>
+
+            <div th:if="${editMode == false}">
+                <div th:each="proj : ${projectList}">
+                    <b th:text="${proj.title}"></b>
+                    <p th:text="${proj.description}"></p>
+                </div>
+            </div>
+
+            <div th:if="${editMode == true}">
+                <div th:each="proj, stat : ${projectList}">
+    <input type="hidden"
+           name="projectList[__${stat.index}__].id"
+           th:value="${proj.id}" />
+
+    <input type="text"
+           name="projectList[__${stat.index}__].title"
+           th:value="${proj.title}" />
+
+    <textarea
+        name="projectList[__${stat.index}__].description"
+        th:text="${proj.description}">
+    </textarea>
+</div>
+
+            </div>
+        </div>
+
+        <!-- SAVE BUTTON -->
+        <div th:if="${editMode == true}">
+            <br>
+            <button type="submit">Save Changes</button>
+        </div>
+
+    </div>
+
+</div>
+
+</form>
+
+<!-- NORMAL VIEW MODE CONTAINER -->
+<div th:if="${editMode == false}">
+    <div class="resume-container">
+
+        <div class="left">
+            <h3>CONTACT</h3>
+            <p><b>Name:</b> <span th:text="${user.name}"></span></p>
+            <p><b>Email:</b> <span th:text="${user.email}"></span></p>
+            <p><b>Phone:</b> <span th:text="${profile.phone}"></span></p>
+            <p><b>Address:</b> <span th:text="${profile.address}"></span></p>
+
+            <div class="section">
+                <h3>EDUCATION</h3>
+                <ul>
+                    <li th:each="edu : ${educationList}">
+                        <b th:text="${edu.degree}"></b><br>
+                        <span th:text="${edu.college}"></span><br>
+                        <span th:text="${edu.year}"></span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>SKILLS</h3>
+                <ul>
+                    <li th:each="skill : ${skillList}"
+                        th:text="${skill.name}">
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="right">
+            <h1 th:text="${user.name}"></h1>
+            <p>Software Developer</p>
+
+            <div class="section">
+                <h3>ABOUT ME</h3>
+                <p th:text="${profile.summary}"></p>
+            </div>
+
+            <div class="section">
+                <h3>PROJECTS</h3>
+                <div th:each="proj : ${projectList}">
+                    <b th:text="${proj.title}"></b>
+                    <p th:text="${proj.description}"></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

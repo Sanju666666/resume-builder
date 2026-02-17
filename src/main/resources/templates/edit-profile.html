@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Edit Profile</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f4f4;
+}
+
+.container{
+    width:400px;
+    margin:50px auto;
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0 0 10px gray;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Edit Profile</h2>
+
+<form action="/update-profile" method="post"
+      th:object="${user}">
+
+    <!-- ID (hidden) -->
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Name</label>
+    <input type="text" th:field="*{name}" required>
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}" readonly>
+
+    <label>Password</label>
+    <input type="text" th:field="*{password}" required>
+
+    <br>
+
+    <button type="submit">
+        Update Profile
+    </button>
+
+</form>
+
+<br>
+
+<a href="/dashboard">⬅ Back</a>
+
+</div>
+
+</body>
+</html>

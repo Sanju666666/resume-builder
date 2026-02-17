@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#ffffff;
+}
+
+.header{
+    background:#2c3e50;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+}
+
+.container{
+    width:80%;
+    margin:40px auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.welcome{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:20px;
+}
+
+.btn{
+    display:block;
+    text-align:center;
+    padding:15px;
+    background:#ecf0f1;
+    text-decoration:none;
+    color:#2c3e50;
+    font-weight:bold;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#3498db;
+    color:white;
+}
+
+.logout{
+    margin-top:30px;
+    text-align:center;
+}
+
+.logout a{
+    color:red;
+    text-decoration:none;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+    Resume Builder Dashboard
+</div>
+
+<div class="container">
+
+    <div class="welcome">
+        Welcome, <span th:text="${user.name}">User</span> 👋
+    </div>
+
+    <div class="grid">
+
+        <a href="/edit-profile" class="btn btn-primary">
+    Edit Profile
+        </a>
+
+        <a href="/profile" class="btn">Add Profile</a>
+
+        <a href="/education" class="btn">Add Education</a>
+
+        <a href="/skills" class="btn">Add Skills</a>
+
+        <a href="/projects" class="btn">Add Projects</a>
+
+        <a href="/resume" class="btn">View Resume</a>
+
+        <a href="/download-pdf" class="btn">Download PDF</a>
+
+        <a href="/history" class="btn">Resume History</a>
+
+        <a href="/jd" class="btn">Analyze Job Description</a>
+        
+        <a href="/education-list" class="btn">View Education</a>
+
+
+    </div>
+
+    <div class="logout">
+        <br>
+        <a href="/logout">Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>

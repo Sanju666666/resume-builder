@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Select Resume Template</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .box {
+            width: 400px;
+            margin: 80px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px gray;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Select Resume Template</h2>
+
+    <form action="/save-template" method="post">
+
+        <select name="template" required>
+            <option value="">-- Select Template --</option>
+            <option value="classic">Classic</option>
+            <option value="modern">Modern</option>
+            <option value="professional">Professional</option>
+        </select>
+
+        <br>
+
+        <button type="submit">Save Template</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
